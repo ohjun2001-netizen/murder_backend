@@ -1,0 +1,142 @@
+digraph BackendERD {
+  graph [
+    rankdir=LR,
+    splines=ortho,
+    nodesep=0.8,
+    ranksep=1.1,
+    fontname="Arial",
+    bgcolor="white",
+    label="Backend ERD",
+    labelloc=t,
+    fontsize=22
+  ];
+
+  node [
+    shape=plain,
+    fontname="Arial"
+  ];
+
+  edge [
+    fontname="Arial",
+    fontsize=11,
+    color="#374151",
+    arrowsize=0.8
+  ];
+
+  auth_user [
+    label=<
+      <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#111827">
+        <TR><TD BGCOLOR="#111827"><FONT COLOR="white"><B>auth_user</B></FONT></TD></TR>
+        <TR><TD ALIGN="LEFT">id bigint PK</TD></TR>
+        <TR><TD ALIGN="LEFT">username varchar UK</TD></TR>
+        <TR><TD ALIGN="LEFT">email varchar</TD></TR>
+        <TR><TD ALIGN="LEFT">password varchar</TD></TR>
+        <TR><TD ALIGN="LEFT">is_active boolean</TD></TR>
+        <TR><TD ALIGN="LEFT">is_staff boolean</TD></TR>
+        <TR><TD ALIGN="LEFT">is_superuser boolean</TD></TR>
+        <TR><TD ALIGN="LEFT">last_login datetime</TD></TR>
+        <TR><TD ALIGN="LEFT">date_joined datetime</TD></TR>
+      </TABLE>
+    >
+  ];
+
+  accounts_profile [
+    label=<
+      <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#1D4ED8">
+        <TR><TD BGCOLOR="#1D4ED8"><FONT COLOR="white"><B>accounts_profile</B></FONT></TD></TR>
+        <TR><TD ALIGN="LEFT">id bigint PK</TD></TR>
+        <TR><TD ALIGN="LEFT">user_id bigint FK UNIQUE</TD></TR>
+        <TR><TD ALIGN="LEFT">birth_year smallint NULL</TD></TR>
+        <TR><TD ALIGN="LEFT">gender varchar(1)</TD></TR>
+        <TR><TD ALIGN="LEFT">profile_image varchar</TD></TR>
+        <TR><TD ALIGN="LEFT">created_at datetime</TD></TR>
+        <TR><TD ALIGN="LEFT">updated_at datetime</TD></TR>
+      </TABLE>
+    >
+  ];
+
+  scenarios_scenario [
+    label=<
+      <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#047857">
+        <TR><TD BGCOLOR="#047857"><FONT COLOR="white"><B>scenarios_scenario</B></FONT></TD></TR>
+        <TR><TD ALIGN="LEFT">id bigint PK</TD></TR>
+        <TR><TD ALIGN="LEFT">title varchar(100)</TD></TR>
+        <TR><TD ALIGN="LEFT">description text</TD></TR>
+        <TR><TD ALIGN="LEFT">thumbnail_url varchar</TD></TR>
+        <TR><TD ALIGN="LEFT">players varchar(30)</TD></TR>
+        <TR><TD ALIGN="LEFT">difficulty varchar(20)</TD></TR>
+        <TR><TD ALIGN="LEFT">rating decimal(3,1)</TD></TR>
+        <TR><TD ALIGN="LEFT">created_at datetime</TD></TR>
+        <TR><TD ALIGN="LEFT">updated_at datetime</TD></TR>
+      </TABLE>
+    >
+  ];
+
+  room [
+    label=<
+      <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#6B7280">
+        <TR><TD BGCOLOR="#6B7280"><FONT COLOR="white"><B>rooms_room planned</B></FONT></TD></TR>
+        <TR><TD ALIGN="LEFT">id bigint PK</TD></TR>
+        <TR><TD ALIGN="LEFT">scenario_id bigint FK</TD></TR>
+        <TR><TD ALIGN="LEFT">host_id bigint FK</TD></TR>
+        <TR><TD ALIGN="LEFT">title varchar</TD></TR>
+        <TR><TD ALIGN="LEFT">start_time datetime</TD></TR>
+        <TR><TD ALIGN="LEFT">max_players int</TD></TR>
+        <TR><TD ALIGN="LEFT">status varchar</TD></TR>
+        <TR><TD ALIGN="LEFT">is_private boolean</TD></TR>
+        <TR><TD ALIGN="LEFT">created_at datetime</TD></TR>
+        <TR><TD ALIGN="LEFT">updated_at datetime</TD></TR>
+      </TABLE>
+    >,
+    style=dashed
+  ];
+
+  room_member [
+    label=<
+      <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#6B7280">
+        <TR><TD BGCOLOR="#6B7280"><FONT COLOR="white"><B>rooms_roommember planned</B></FONT></TD></TR>
+        <TR><TD ALIGN="LEFT">id bigint PK</TD></TR>
+        <TR><TD ALIGN="LEFT">room_id bigint FK</TD></TR>
+        <TR><TD ALIGN="LEFT">user_id bigint FK</TD></TR>
+        <TR><TD ALIGN="LEFT">role varchar</TD></TR>
+        <TR><TD ALIGN="LEFT">is_ready boolean</TD></TR>
+        <TR><TD ALIGN="LEFT">joined_at datetime</TD></TR>
+      </TABLE>
+    >,
+    style=dashed
+  ];
+
+  auth_user -> accounts_profile [
+    label="1 : 1",
+    taillabel="1",
+    headlabel="1",
+    dir=both,
+    arrowtail=none,
+    arrowhead=none,
+    color="#1D4ED8"
+  ];
+
+  auth_user -> room [
+    label="hosts",
+    style=dashed,
+    color="#6B7280"
+  ];
+
+  scenarios_scenario -> room [
+    label="used by",
+    style=dashed,
+    color="#6B7280"
+  ];
+
+  room -> room_member [
+    label="has members",
+    style=dashed,
+    color="#6B7280"
+  ];
+
+  auth_user -> room_member [
+    label="joins",
+    style=dashed,
+    color="#6B7280"
+  ];
+}
